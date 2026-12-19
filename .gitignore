@@ -9,4 +9,3 @@ captures/
 .cxx/
 *.jks
 *.keystore
-dist/

@@ -45,6 +45,7 @@ jobs:
       - name: Rename APK
         run: |
           VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk "dist/ContactGuard-${VERSION}.apk"
           ls -l dist
@@ -55,7 +56,25 @@ jobs:
           path: dist/*.apk
 
       - name: Publish GitHub release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: contactguard-v${{ env.VERSION }}
+          name: Yalnız Kontaktlar ${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          body: |
+            Yalnız kontaktlarınız zəng edə bilər, digər zənglər səssizcə rədd edilir.
+            Quraşdırma: APK faylını telefona yükləyib açın. Android 10 və ya daha yeni versiya lazımdır.
           files: dist/*.apk
+
+      - name: Store APK in Build folder
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        run: |
+          mkdir -p Build
+          rm -f Build/*.apk
+          cp dist/*.apk Build/
+          git config user.name knownns
+          git config user.email 230778235+knownns@users.noreply.github.com
+          git add Build
+          git diff --cached --quiet || git commit -m "Build APK ${VERSION}"
+          git push origin HEAD:${{ github.ref_name }}

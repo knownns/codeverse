@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Contacts Only</string>
+
+    <string name="status_active">Protection is on</string>
+    <string name="status_active_summary">Only your contacts can call you. Other calls are rejected silently.</string>
+    <string name="status_inactive">Protection is off</string>
+    <string name="status_inactive_summary">Grant the permissions below and turn protection on.</string>
+
+    <string name="action_grant_role">Set as call screening app</string>
+    <string name="action_grant_contacts">Allow contacts access</string>
+    <string name="action_open_settings">Open app settings</string>
+    <string name="action_add_contact">Add to contacts</string>
+
+    <string name="setting_enabled">Protection</string>
+    <string name="setting_enabled_summary">Reject calls from numbers not in your contacts</string>
+    <string name="setting_block_hidden">Block hidden numbers</string>
+    <string name="setting_block_hidden_summary">Also reject calls with no caller ID</string>
+    <string name="setting_repeat">Allow repeated calls</string>
+    <string name="setting_repeat_summary">Let a number through if it calls again within 3 minutes (for emergencies)</string>
+    <string name="setting_call_log">Keep in call log</string>
+    <string name="setting_call_log_summary">Show blocked calls in the phone\'s recent calls</string>
+
+    <string name="history_title">Blocked calls (%1$d)</string>
+    <string name="history_clear">Clear</string>
+    <string name="history_empty">No calls blocked yet.</string>
+    <string name="hidden_number">Hidden number</string>
+    <string name="reason_unknown">not in contacts</string>
+    <string name="reason_hidden">hidden number</string>
+</resources>

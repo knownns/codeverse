@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yalnız Kontaktlar</string>
+
+    <string name="status_active">Qoruma aktivdir</string>
+    <string name="status_active_summary">Yalnız kontaktlarınız zəng edə bilər. Digər zənglər səssizcə rədd edilir.</string>
+    <string name="status_inactive">Qoruma aktiv deyil</string>
+    <string name="status_inactive_summary">İşləməsi üçün aşağıdakı icazələri verin və qorumanı aktiv edin.</string>
+
+    <string name="action_grant_role">Zəng yoxlama tətbiqi kimi seç</string>
+    <string name="action_grant_contacts">Kontaktlara icazə ver</string>
+    <string name="action_open_settings">Tətbiq ayarlarını aç</string>
+    <string name="action_add_contact">Kontakta əlavə et</string>
+
+    <string name="setting_enabled">Qoruma</string>
+    <string name="setting_enabled_summary">Kontaktlarda olmayan nömrələrin zənglərini rədd et</string>
+    <string name="setting_block_hidden">Gizli nömrələri blokla</string>
+    <string name="setting_block_hidden_summary">Nömrəsi göstərilməyən zəngləri də rədd et</string>
+    <string name="setting_repeat">Təkrar zəngə icazə ver</string>
+    <string name="setting_repeat_summary">Eyni nömrə 3 dəqiqə ərzində yenidən zəng etsə, keçsin (təcili hallar üçün)</string>
+    <string name="setting_call_log">Zəng jurnalında saxla</string>
+    <string name="setting_call_log_summary">Bloklanan zənglər telefonun "Son zənglər" siyahısında görünsün</string>
+
+    <string name="history_title">Bloklanan zənglər (%1$d)</string>
+    <string name="history_clear">Təmizlə</string>
+    <string name="history_empty">Hələ heç bir zəng bloklanmayıb.</string>
+    <string name="hidden_number">Gizli nömrə</string>
+    <string name="reason_unknown">kontaktda yoxdur</string>
+    <string name="reason_hidden">gizli nömrə</string>
+</resources>

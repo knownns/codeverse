@@ -8,6 +8,7 @@ using Android.Views;
 using Android.Widget;
 using WorldDominion.Android.Data;
 using WorldDominion.Android.UI;
+using UiTheme = WorldDominion.Android.UI.Theme;
 using WorldDominion.Core.Data;
 using WorldDominion.Core.Model;
 using WorldDominion.Core.Simulation;
@@ -15,7 +16,7 @@ using WorldDominion.Core.Simulation;
 namespace WorldDominion.Android
 {
     [Activity(Label = "World Dominion", MainLauncher = true, Icon = "@drawable/icon",
-        Theme = "@android:style/Theme.Material.NoActionBar",
+        Theme = "@android:style/UiTheme.Material.NoActionBar",
         ScreenOrientation = ScreenOrientation.Portrait,
         ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.KeyboardHidden)]
     public class MainActivity : Activity
@@ -32,12 +33,12 @@ namespace WorldDominion.Android
         protected override void OnCreate(Bundle savedInstanceState)
         {
             base.OnCreate(savedInstanceState);
-            Window.SetStatusBarColor(Theme.Background);
-            Window.SetNavigationBarColor(Theme.Background);
+            Window.SetStatusBarColor(UiTheme.Background);
+            Window.SetNavigationBarColor(UiTheme.Background);
             Ui = new Ui(this);
             Dialogs = new Dialogs(this, Ui);
             _root = new FrameLayout(this);
-            _root.SetBackgroundColor(Theme.Background);
+            _root.SetBackgroundColor(UiTheme.Background);
             SetContentView(_root);
 
             try { Saves = new SaveStore(FilesDir.AbsolutePath); }
@@ -98,26 +99,26 @@ namespace WorldDominion.Android
         {
             var page = NewScreen(28);
             page.SetGravity(GravityFlags.Center);
-            Ui.Label(page, "WORLD DOMINION", 34, Theme.Gold, true, GravityFlags.Center);
-            Ui.Label(page, Ui.Esc("Daxili Təhlükəsizlik və Hərbi Böhran Sistemi"), 16, Theme.Muted, false, GravityFlags.Center);
+            Ui.Label(page, "WORLD DOMINION", 34, UiTheme.Gold, true, GravityFlags.Center);
+            Ui.Label(page, Ui.Esc("Daxili Təhlükəsizlik və Hərbi Böhran Sistemi"), 16, UiTheme.Muted, false, GravityFlags.Center);
             var line = new View(this);
-            line.Background = Ui.Rounded(Theme.GoldDark, 2);
+            line.Background = Ui.Rounded(UiTheme.GoldDark, 2);
             var lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, Ui.Dp(2));
             lp.TopMargin = Ui.Dp(14); lp.BottomMargin = Ui.Dp(24);
             page.AddView(line, lp);
 
-            Ui.Button(page, "Yeni oyun", ShowCountrySelect, Theme.GoldDark, 18, 0, 58);
+            Ui.Button(page, "Yeni oyun", ShowCountrySelect, UiTheme.GoldDark, 18, 0, 58);
             List<SaveSlotRow> slots = null;
             try { slots = Saves?.List(); } catch (Exception e) { Log.Error("WorldDominion", e.ToString()); }
             if (slots != null && slots.Count > 0)
             {
                 var last = slots[0];
                 var def = WorldCountries.Find(last.CountryCode);
-                Ui.Button(page, "Davam et — " + (def != null ? def.Name : last.CountryCode) + ", " + Loc.Date(last.Day), () => LoadSlot(last.Id), Theme.BlueDark, 15, 0, 54);
-                Ui.Button(page, "Yadda saxlanılmış oyunlar", ShowLoad, Theme.PanelHi, 15, 0, 54);
+                Ui.Button(page, "Davam et — " + (def != null ? def.Name : last.CountryCode) + ", " + Loc.Date(last.Day), () => LoadSlot(last.Id), UiTheme.BlueDark, 15, 0, 54);
+                Ui.Button(page, "Yadda saxlanılmış oyunlar", ShowLoad, UiTheme.PanelHi, 15, 0, 54);
             }
-            if (Saves == null) Ui.Text(page, "Diqqət: yerli verilənlər bazası açılmadı, yadda saxlama mümkün deyil.", 13, Theme.Red);
-            Ui.Label(page, Ui.Esc("Sandbox · Başlanğıc: 2026 · Offline"), 13, Theme.Muted, false, GravityFlags.Center);
+            if (Saves == null) Ui.Text(page, "Diqqət: yerli verilənlər bazası açılmadı, yadda saxlama mümkün deyil.", 13, UiTheme.Red);
+            Ui.Label(page, Ui.Esc("Sandbox · Başlanğıc: 2026 · Offline"), 13, UiTheme.Muted, false, GravityFlags.Center);
         }
 
         void LoadSlot(int id)
@@ -142,12 +143,12 @@ namespace WorldDominion.Android
             var header = Ui.HBox(page, 0);
             Ui.Button(header, "Geri", ShowMainMenu);
             Ui.Label(header, Ui.B("Ölkə seçin"), 20, null, false, GravityFlags.CenterVertical, 1);
-            Ui.Text(page, "Siz seçdiyiniz ölkənin Prezidenti və Ali Baş Komandanısınız. Digər ölkələr müstəqil AI tərəfindən idarə olunur.", 13, Theme.Muted);
+            Ui.Text(page, "Siz seçdiyiniz ölkənin Prezidenti və Ali Baş Komandanısınız. Digər ölkələr müstəqil AI tərəfindən idarə olunur.", 13, UiTheme.Muted);
             var search = new EditText(this) { Hint = "Axtarış..." };
-            search.SetTextColor(Theme.Text);
-            search.SetHintTextColor(Theme.Muted);
+            search.SetTextColor(UiTheme.Text);
+            search.SetHintTextColor(UiTheme.Muted);
             search.SetSingleLine(true);
-            search.Background = Ui.Rounded(Theme.PanelAlt, 8);
+            search.Background = Ui.Rounded(UiTheme.PanelAlt, 8);
             search.SetPadding(Ui.Dp(12), Ui.Dp(12), Ui.Dp(12), Ui.Dp(12));
             Ui.Add(page, search, 8);
             ScrollView scroll;
@@ -161,10 +162,10 @@ namespace WorldDominion.Android
                 {
                     if (qq.Length > 0 && !d.Name.ToLowerInvariant().Contains(qq) && !d.Region.ToLowerInvariant().Contains(qq)) continue;
                     var def = d;
-                    var row = Ui.VBox(content, 12, Theme.Panel, 6);
+                    var row = Ui.VBox(content, 12, UiTheme.Panel, 6);
                     row.Clickable = true;
                     row.Click += (s, e) => ConfirmCountry(def);
-                    Ui.Label(row, Ui.B(d.Name) + " &nbsp;" + Ui.C(d.Region + " · " + d.PopulationMillions.ToString("0.#") + " mln · inkişaf " + d.Development, Theme.HexMuted), 15);
+                    Ui.Label(row, Ui.B(d.Name) + " &nbsp;" + Ui.C(d.Region + " · " + d.PopulationMillions.ToString("0.#") + " mln · inkişaf " + d.Development, UiTheme.HexMuted), 15);
                 }
             };
             search.TextChanged += (s, e) => fill(search.Text);
@@ -192,19 +193,19 @@ namespace WorldDominion.Android
             ScrollView scroll;
             var content = ScrollArea(page, out scroll);
             var slots = Saves != null ? Saves.List() : new List<SaveSlotRow>();
-            if (slots.Count == 0) Ui.Text(content, "Yadda saxlanılmış oyun yoxdur.", 15, Theme.Muted);
+            if (slots.Count == 0) Ui.Text(content, "Yadda saxlanılmış oyun yoxdur.", 15, UiTheme.Muted);
             foreach (var s in slots)
             {
                 var slot = s;
                 var def = WorldCountries.Find(s.CountryCode);
-                var box = Ui.VBox(content, 14, Theme.Panel, 10);
+                var box = Ui.VBox(content, 14, UiTheme.Panel, 10);
                 Ui.Label(box, Ui.B(s.Name), 15);
                 Ui.Label(box, Ui.Esc((def != null ? def.Name : s.CountryCode) + " · " + Loc.Date(s.Day) + " · həftə " + s.Turn) +
-                    (s.GameOver ? Ui.C(" · oyun bitib", Theme.HexRed) : "") + "<br>" +
-                    Ui.C(new DateTime(s.SavedUtcTicks, DateTimeKind.Utc).ToLocalTime().ToString("dd.MM.yyyy HH:mm"), Theme.HexMuted), 13);
+                    (s.GameOver ? Ui.C(" · oyun bitib", UiTheme.HexRed) : "") + "<br>" +
+                    Ui.C(new DateTime(s.SavedUtcTicks, DateTimeKind.Utc).ToLocalTime().ToString("dd.MM.yyyy HH:mm"), UiTheme.HexMuted), 13);
                 var row = Ui.Row(box);
-                Ui.RowButton(row, "Yüklə", () => LoadSlot(slot.Id), Theme.BlueDark);
-                Ui.RowButton(row, "Sil", () => Dialogs.Confirm("«" + slot.Name + "» silinsin?", "Sil", () => { Saves.Delete(slot.Id); ShowLoad(); }), Theme.RedDark);
+                Ui.RowButton(row, "Yüklə", () => LoadSlot(slot.Id), UiTheme.BlueDark);
+                Ui.RowButton(row, "Sil", () => Dialogs.Confirm("«" + slot.Name + "» silinsin?", "Sil", () => { Saves.Delete(slot.Id); ShowLoad(); }), UiTheme.RedDark);
             }
         }
 

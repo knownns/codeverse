@@ -7,6 +7,7 @@ using Android.Widget;
 using WorldDominion.Core.Data;
 using WorldDominion.Core.Model;
 using WorldDominion.Core.Simulation;
+using Person = WorldDominion.Core.Model.Person;
 
 namespace WorldDominion.Android.UI
 {

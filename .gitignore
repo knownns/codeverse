@@ -25,3 +25,4 @@ android/bin/
 android/obj/
 /out/
 /dist/
+!android/*.csproj

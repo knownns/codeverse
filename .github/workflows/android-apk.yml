@@ -1,0 +1,86 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main, world-dominion]
+    paths:
+      - 'android/**'
+      - 'Assets/WorldDominion/Core/**'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: APK yığ və buraxılış et
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+      VERSION: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Nüvə testləri (Mono)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mono-mcs mono-runtime
+          bash tools/coretests/run.sh
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: .NET Android workload
+        run: dotnet workload install android
+
+      - name: Android SDK asılılıqları
+        run: |
+          dotnet build android/WorldDominion.Android.csproj -t:InstallAndroidDependencies -f net10.0-android \
+            -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME" -p:AcceptAndroidSDKLicenses=True
+
+      - name: APK yığ
+        run: |
+          dotnet publish android/WorldDominion.Android.csproj -c Release -f net10.0-android \
+            -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME" \
+            -p:ApplicationVersion=${{ github.run_number }} -p:ApplicationDisplayVersion=$VERSION \
+            -o out
+
+      - name: APK-nı yoxla
+        run: |
+          APK=$(find out android/bin -name '*-Signed.apk' | head -n 1)
+          test -n "$APK" || { echo "İmzalanmış APK tapılmadı"; find out android/bin -name '*.apk'; exit 1; }
+          ls -la "$APK"
+          unzip -l "$APK" | grep -E "AndroidManifest.xml|classes.dex|libe_sqlite3.so|WorldDominion" | head -20
+          mkdir -p dist && cp "$APK" "dist/WorldDominion-$VERSION.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WorldDominion-APK
+          path: dist/*.apk
+
+      - name: GitHub Release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: world-dominion-${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          name: World Dominion ${{ env.VERSION }}
+          make_latest: true
+          body: |
+            **World Dominion** — Android APK (Android 7.0+, arm64 / armv7).
+
+            Quraşdırma: APK faylını telefona yükləyin, "Naməlum mənbələrdən quraşdırma" icazəsini verin və açın.
+
+            Daxili Təhlükəsizlik, Hərbi Çevriliş, Əks-Kəşfiyyat və İstintaq sistemi.
+          files: dist/*.apk

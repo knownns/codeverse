@@ -2,7 +2,7 @@ name: Build & Release
 
 on:
   push:
-    branches: [main]
+    branches: [main, world-dominion]
   pull_request:
   workflow_dispatch:
 
@@ -100,11 +100,12 @@ jobs:
           path: dist/*.apk
 
       - name: GitHub Release
-        if: env.HAS_UNITY_LICENSE == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: env.HAS_UNITY_LICENSE == 'true' && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/world-dominion')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
+          tag_name: world-dominion-v1.0.${{ github.run_number }}
           name: World Dominion 1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
           body: |
             Android APK (arm64-v8a, armeabi-v7a, Android 7.0+).
             Daxili Təhlükəsizlik, Hərbi Çevriliş, Əks-Kəşfiyyat və İstintaq sistemi.

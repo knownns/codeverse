@@ -64,7 +64,7 @@ tools/coretests/                     Nüvə testlərini Unity olmadan (Mono) iş
 
 ### GitHub Actions (avtomatik)
 
-`main` budağına hər push-da:
+`main` və `world-dominion` budaqlarına hər push-da:
 
 1. Nüvə testləri Mono ilə işləyir (lisenziya tələb etmir).
 2. Unity lisenziyası secret-ləri varsa: Unity EditMode testləri, APK yığımı, artefakt və GitHub Release.

@@ -1,0 +1,6 @@
+<linker>
+  <!-- SQLite cədvəl sinifləri və seriallaşdırılan modellər refleksiya ilə istifadə olunur -->
+  <assembly fullname="WorldDominion.Core" preserve="all"/>
+  <assembly fullname="WorldDominion.Runtime" preserve="all"/>
+  <assembly fullname="Gilzoide.SqliteNet" preserve="all"/>
+</linker>

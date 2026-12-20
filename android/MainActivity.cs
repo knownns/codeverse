@@ -16,7 +16,7 @@ using WorldDominion.Core.Simulation;
 namespace WorldDominion.Android
 {
     [Activity(Label = "World Dominion", MainLauncher = true, Icon = "@drawable/icon",
-        Theme = "@android:style/UiTheme.Material.NoActionBar",
+        Theme = "@android:style/Theme.Material.NoActionBar",
         ScreenOrientation = ScreenOrientation.Portrait,
         ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.KeyboardHidden)]
     public class MainActivity : Activity
